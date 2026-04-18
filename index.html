@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ai Prompty | AI Prompt Generator</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-icon">AP</div>
+          <div>
+            <h1 data-text-key="brandTitle">Ai Prompty</h1>
+            <p data-text-key="brandSubtitle">The easiest AI prompt generator for ChatGPT, Claude, Gemini and more.</p>
+          </div>
+        </div>
+        <nav class="nav-links" id="navLinks">
+          <a href="#hero" data-text-key="navHome">Home</a>
+          <a href="#" data-text-key="navAdvertise">Advertise</a>
+          <div class="dropdown">
+            <button type="button" class="link-btn" data-text-key="navWebsite">Website ▾</button>
+            <div class="dropdown-menu">
+              <a href="#features" data-text-key="navFeatures">Features</a>
+              <a href="#library" data-text-key="navLibrary">Secret Prompts</a>
+            </div>
+          </div>
+          <a href="#features" data-text-key="navFeaturesLink">Features</a>
+          <a href="#hero" data-text-key="navEngineering">AI Prompt Engineering</a>
+        </nav>
+        <div class="top-actions">
+          <button class="btn btn-secondary" id="langToggle">عربى</button>
+          <button class="btn btn-primary" id="startButton" data-text-key="topStart">Start Now</button>
+        </div>
+        <button class="mobile-menu" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+      </div>
+      <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <a href="#hero" data-text-key="navHome">Home</a>
+        <a href="#" data-text-key="navAdvertise">Advertise</a>
+        <a href="#features" data-text-key="navFeaturesLink">Features</a>
+        <a href="#hero" data-text-key="navEngineering">AI Prompt Engineering</a>
+        <a href="#library" data-text-key="navLibrary">Secret Prompts Library</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-text-key="heroEyebrow">No registration until after 5 uses</p>
+          <h2 data-text-key="heroTitle">Ai Prompty — AI Prompt Generator</h2>
+          <p data-text-key="heroDescription">Welcome to Ai Prompty, the most user-friendly free AI prompt generator. Enter your idea, and our AI creates a clear, concise professional prompt in seconds.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroGenerate" data-text-key="heroAction">Generate Prompt</button>
+            <button class="btn btn-secondary" onclick="scrollToSection('features')" data-text-key="heroExplore">Explore Tools</button>
+          </div>
+          <div class="tool-pills" id="toolPills">
+            <button class="tool-pill active" data-tool="text" data-text-key="toolText">Text Prompt</button>
+            <button class="tool-pill" data-tool="image" data-text-key="toolImage">Image Prompt</button>
+            <button class="tool-pill" data-tool="video" data-text-key="toolVideo">Video Prompt</button>
+            <button class="tool-pill" data-tool="humanizer" data-text-key="toolHumanizer">Humanizer</button>
+            <button class="tool-pill" data-tool="checker" data-text-key="toolChecker">Prompt Check</button>
+            <button class="tool-pill" data-tool="detector" data-text-key="toolDetector">Text Detect</button>
+            <button class="tool-pill" data-tool="imageToText" data-text-key="toolImageToText">Image to Text</button>
+            <button class="tool-pill" data-tool="twoImages" data-text-key="toolTwoImages">Two Images</button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-title" data-text-key="panelTitle">Prompt Generator</div>
+          <div class="form-group">
+            <label for="toolSelect" data-text-key="chooseTool">Choose a tool</label>
+            <select id="toolSelect">
+              <option value="text" data-text-key="optionText">Text Prompt Generator</option>
+              <option value="image" data-text-key="optionImage">Image Prompt Generator</option>
+              <option value="video" data-text-key="optionVideo">Video Prompt Generator</option>
+              <option value="humanizer" data-text-key="optionHumanizer">Humanizer Tool</option>
+              <option value="checker" data-text-key="optionChecker">Prompt Checker</option>
+              <option value="detector" data-text-key="optionDetector">AI Text Detector</option>
+              <option value="imageToText" data-text-key="optionImageToText">Image to Text</option>
+              <option value="twoImages" data-text-key="optionTwoImages">Two Images to Prompt</option>
+              <option value="description" data-text-key="optionDescription">Product Description</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userIdea" data-text-key="ideaLabel">Enter your idea</label>
+            <textarea id="userIdea" rows="4" data-placeholder-key="ideaPlaceholder"></textarea>
+          </div>
+          <div class="form-row">
+            <button class="btn btn-primary" id="generateButton" data-text-key="generateButton">Generate Prompt</button>
+            <div class="usage-note" id="usageNote"></div>
+          </div>
+          <div class="result-card" id="resultCard">
+            <div class="result-label" data-text-key="resultLabel">Generated Prompt</div>
+            <pre id="promptOutput">Your prompt will appear here once generated.</pre>
+            <button class="btn btn-ghost" id="copyButton" data-text-key="copyButton">Copy Prompt</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="feature-grid">
+        <div class="feature-card" data-tool="text" tabindex="0">
+          <h3>AI Prompt Generation</h3>
+          <p>Generate professional prompts for ChatGPT, Claude, Gemini, and other top models.</p>
+        </div>
+        <div class="feature-card" data-tool="image" tabindex="0">
+          <h3>Image & Video Prompts</h3>
+          <p>Create stunning visual and video prompts from text or images.</p>
+        </div>
+        <div class="feature-card" data-tool="detector" tabindex="0">
+          <h3>AI Text Detection</h3>
+          <p>Verify whether text is AI-generated and maintain authenticity.</p>
+        </div>
+        <div class="feature-card" data-tool="humanizer" tabindex="0">
+          <h3>Humanizer Tool</h3>
+          <p>Make AI-generated text sound more natural in seconds.</p>
+        </div>
+        <div class="feature-card" data-tool="checker" tabindex="0">
+          <h3>Prompt Checking</h3>
+          <p>Review and improve prompt quality for better results.</p>
+        </div>
+        <div class="feature-card" data-tool="description" tabindex="0">
+          <h3>Product Description</h3>
+          <p>Generate polished product descriptions quickly and easily.</p>
+        </div>
+      </section>
+
+      <section class="steps-section">
+        <div class="section-heading">
+          <h2>Create perfect AI prompts in seconds</h2>
+          <p>Follow these simple steps to create optimized prompts for AI models.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span>01</span>
+            <h4>Define Your Goal</h4>
+            <p>Start with a clear task, outcome, or use case.</p>
+          </div>
+          <div class="step-card">
+            <span>02</span>
+            <h4>Add Context</h4>
+            <p>Include essential details and model targets.</p>
+          </div>
+          <div class="step-card">
+            <span>03</span>
+            <h4>Refine the Prompt</h4>
+            <p>Keep it concise, direct, and easy to follow.</p>
+          </div>
+          <div class="step-card">
+            <span>04</span>
+            <h4>Copy & Use</h4>
+            <p>Copy your generated prompt and use it in AI tools.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <div>
+          <h2>Why choose Ai Prompty?</h2>
+          <p>Instant prompt generation with no sign-up required for the first 5 attempts, plus a simple registration experience afterward.</p>
+        </div>
+        <div class="info-cards">
+          <div class="info-card">
+            <h4>Instant Enhancement</h4>
+            <p>Get polished prompts quickly with a clean, brief output style.</p>
+          </div>
+          <div class="info-card">
+            <h4>Smart Analysis</h4>
+            <p>AI-backed prompt construction for better model results.</p>
+          </div>
+          <div class="info-card">
+            <h4>Clean Output</h4>
+            <p>Generated prompts are clear, brief, and do not include unnecessary symbols.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="register-panel" id="registrationPanel">
+        <div class="register-card">
+          <h2 data-text-key="registerTitle">Register to keep using Ai Prompty</h2>
+          <p data-text-key="registerSubtitle">You can use the app without sign-up for 5 prompt generations. After that, register in 4 easy steps.</p>
+          <div class="social-buttons">
+            <button class="btn btn-google" id="googleRegister" data-text-key="googleRegister">Register with Google</button>
+            <button class="btn btn-secondary" id="emailRegister" data-text-key="emailRegister">Register with Email</button>
+          </div>
+          <div class="register-form" id="registerForm" aria-hidden="true">
+            <div class="form-step active" data-step="1">
+              <p data-text-key="stepIndicator1">Step 1 of 4</p>
+              <label data-text-key="stepEmail">Email address</label>
+              <input type="email" id="regEmail" data-placeholder-key="emailPlaceholder" placeholder="name@example.com" />
+            </div>
+            <div class="form-step" data-step="2">
+              <p data-text-key="stepIndicator2">Step 2 of 4</p>
+              <label data-text-key="stepName">Your name</label>
+              <input type="text" id="regName" data-placeholder-key="namePlaceholder" placeholder="Your name" />
+            </div>
+            <div class="form-step" data-step="3">
+              <p data-text-key="stepIndicator3">Step 3 of 4</p>
+              <label data-text-key="stepPassword">Password</label>
+              <input type="password" id="regPassword" data-placeholder-key="passwordPlaceholder" placeholder="Create a password" />
+            </div>
+            <div class="form-step" data-step="4">
+              <p data-text-key="stepIndicator4">Step 4 of 4</p>
+              <label data-text-key="stepConfirm">Confirm password</label>
+              <input type="password" id="regConfirmPassword" data-placeholder-key="confirmPasswordPlaceholder" placeholder="Confirm your password" />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" id="prevStep" type="button">Back</button>
+              <button class="btn btn-primary" id="nextStep" type="button">Next</button>
+            </div>
+            <div class="register-message" id="registerMessage"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Ai Prompty. Simple, fast and ready for AI prompt generation.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
